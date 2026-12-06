@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "concept.schema.json",
+  "title": "Knowledge concept frontmatter",
+  "description": "YAML frontmatter at the top of every Markdown document in a bundle.",
+  "type": "object",
+  "required": ["title", "summary", "language", "owner"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "One or two sentences. Shown to agents in the index, so it must say what the document answers."
+    },
+    "language": { "enum": ["en", "fr"] },
+    "owner": { "type": "string", "minLength": 2 },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 2 },
+      "uniqueItems": true,
+      "description": "Extra search terms, ideally in both English and French."
+    },
+    "translation_of": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.md$",
+      "description": "File name of the same document in the other language."
+    },
+    "updated": { "type": "string", "format": "date" }
+  }
+}

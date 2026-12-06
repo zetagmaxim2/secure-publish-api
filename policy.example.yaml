@@ -1,0 +1,22 @@
+# Who may publish and read each bundle. Anything not listed here is denied.
+bundles:
+  hr-policies:
+    publish:
+      groups: [hr-content-owners]
+      # With GitLab CI ID tokens, `sub` names the project AND the branch, so this allows
+      # only the main branch of that project to publish (feature branches cannot).
+      subjects: ["project_path:knowledge/hr-policies:ref_type:branch:ref:main"]
+    read:
+      groups: [all-employees]
+
+  it-support:
+    publish:
+      groups: [it-content-owners]
+    read:
+      groups: [all-employees]
+
+  finance-internal:
+    publish:
+      groups: [finance-content-owners]
+    read:
+      groups: [finance]
